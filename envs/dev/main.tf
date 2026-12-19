@@ -43,3 +43,12 @@ module "compute" {
   app_security_group_id = module.security.app_security_group_id
   alb_security_group_id = module.security.alb_security_group_id
 }
+
+module "database" {
+  source = "../../modules/database"
+
+  project_name         = var.project_name
+  environment          = var.environment
+  db_subnet_ids        = module.vpc.db_subnet_ids
+  db_security_group_id = module.security.db_security_group_id
+}
